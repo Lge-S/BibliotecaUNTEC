@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+         https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+         version="5.0">
+
+    <display-name>Biblioteca Digital UNTEC</display-name>
+
+    <!-- ── Página de bienvenida ── -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- ── Servlet: Login ── -->
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>untec.controller.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+
+    <!-- ── Servlet: Logout ── -->
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>untec.controller.LogoutServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/logout</url-pattern>
+    </servlet-mapping>
+
+    <!-- ── Servlet: Libros ── -->
+    <servlet>
+        <servlet-name>LibroServlet</servlet-name>
+        <servlet-class>untec.controller.LibroServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LibroServlet</servlet-name>
+        <url-pattern>/libros</url-pattern>
+    </servlet-mapping>
+
+    <!-- ── Servlet: Préstamos ── -->
+    <servlet>
+        <servlet-name>PrestamoServlet</servlet-name>
+        <servlet-class>untec.controller.PrestamoServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>PrestamoServlet</servlet-name>
+        <url-pattern>/prestamos</url-pattern>
+    </servlet-mapping>
+
+    <!-- ── Filtro de autenticación ── -->
+    <filter>
+        <filter-name>AuthFilter</filter-name>
+        <filter-class>untec.util.AuthFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>AuthFilter</filter-name>
+        <url-pattern>/libros</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>AuthFilter</filter-name>
+        <url-pattern>/prestamos</url-pattern>
+    </filter-mapping>
+
+    <!-- ── Página de error 403 ── -->
+    <error-page>
+        <error-code>403</error-code>
+        <location>/WEB-INF/views/error403.jsp</location>
+    </error-page>
+
+    <!-- ── Sesión: 30 minutos ── -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+
+</web-app>
